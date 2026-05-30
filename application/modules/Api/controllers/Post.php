@@ -88,12 +88,19 @@ class Post extends MX_Controller {
      * Generate full image URL
      */
     private function get_image_url($image_filename)
-    {
-        if (empty($image_filename)) {
-            return null;
-        }
-        return 'http://localhost/ci3_project/uploads/posts/' . $image_filename;
+{
+    if (empty($image_filename)) {
+        return null;
     }
+
+    // Jika sudah mengandung posts/
+    if (strpos($image_filename, 'posts/') === 0) {
+        return 'http://localhost/PW/ci3_project/uploads/' . $image_filename;
+    }
+
+    // Jika hanya nama file biasa
+    return 'http://localhost/PW/ci3_project/uploads/posts/' . $image_filename;
+}
 
     /**
      * Route handler - dispatches to appropriate method based on HTTP verb
@@ -594,7 +601,7 @@ class Post extends MX_Controller {
     private function _upload_image()
     {
         $config['upload_path'] = FCPATH . 'uploads/posts/';
-        $config['allowed_types'] = 'gif|jpg|png|jpeg';
+        $config['allowed_types'] = 'gif|jpg|png|jpeg|webp|heic|heif';
         $config['max_size'] = 2048; // 2MB
         $config['file_name'] = 'post_' . time() . '_' . uniqid();
 

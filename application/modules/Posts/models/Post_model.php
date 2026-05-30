@@ -2,11 +2,12 @@
 defined('BASEPATH') OR exit('No direct script access allowed');
 
 class Post_model extends CI_Model {
-
+    
     private $table = 'posts';
 
     public function __construct()
     {
+        
         parent::__construct();
         $this->load->database();
     }
@@ -21,12 +22,12 @@ class Post_model extends CI_Model {
         
         // Add image_url to each post
         foreach ($posts as $post) {
-            if (!empty($post->image)) {
-                $post->image_url = 'http://localhost/ci3_project/uploads/posts/' . $post->image;
-            } else {
-                $post->image_url = null;
-            }
-        }
+    if (!empty($post->image)) {
+        $post->image_url = 'http://localhost/PW/ci3_project/uploads/' . $post->image;
+    } else {
+        $post->image_url = null;
+    }
+}
         
         return $posts;
     }
@@ -40,7 +41,7 @@ class Post_model extends CI_Model {
         $post = $query->row();
         
         if ($post && !empty($post->image)) {
-            $post->image_url = 'http://localhost/ci3_project/uploads/posts/' . $post->image;
+            $post->image_url = 'http://localhost/PW/ci3_project/uploads/' . $post->image;
         } else if ($post) {
             $post->image_url = null;
         }

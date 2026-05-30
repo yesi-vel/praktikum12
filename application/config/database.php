@@ -1,6 +1,6 @@
 <?php
 defined('BASEPATH') OR exit('No direct script access allowed');
-
+$db['default']['db_debug'] = TRUE;
 /*
 | -------------------------------------------------------------------
 | DATABASE CONNECTIVITY SETTINGS

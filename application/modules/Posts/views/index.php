@@ -29,6 +29,7 @@
                         <td><?php echo $post->id; ?></td>
                         <td>
                             <?php if($post->image_url): ?>
+
                                 <img src="<?php echo $post->image_url; ?>" alt="<?php echo htmlspecialchars($post->title); ?>" class="post-image">
                             <?php else: ?>
                                 <span style="color: #999;">No image</span>

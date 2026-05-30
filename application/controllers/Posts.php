@@ -251,6 +251,7 @@ class Posts extends CI_Controller {
             return array(
                 'status' => FALSE,
                 'error' => $this->upload->display_errors('', '')
+                die('CONTROLLER A');
             );
         }
     }

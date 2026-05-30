@@ -6,7 +6,7 @@
     <h2>Create New Post</h2>
     <hr style="margin: 20px 0; border: none; border-top: 2px solid #e0e0e0;">
     
-    <?php echo form_open_multipart('posts/store'); ?>
+   <form action="<?= base_url('posts/store') ?>" method="post" enctype="multipart/form-data">
         
         <div class="form-group">
             <label for="title">Title <span style="color: red;">*</span></label>
@@ -52,7 +52,7 @@
             <a href="<?php echo base_url('posts'); ?>" class="btn btn-danger">Cancel</a>
         </div>
         
-    <?php echo form_close(); ?>
+    </form>
 </div>
 
 <?php $this->load->view('posts/footer'); ?>

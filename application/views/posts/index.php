@@ -1,5 +1,6 @@
+<?php die('INDEX TERPANGGIL'); ?>
 <?php $this->load->view('posts/header'); ?>
-
+<h1 style="color:red;">TES YESI 12345</h1>
 <div class="card">
     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
         <h2>All Posts</h2>
@@ -30,6 +31,11 @@
                         <td>
                             <?php if($post->image_url): ?>
                                 <img src="<?php echo $post->image_url; ?>" alt="<?php echo htmlspecialchars($post->title); ?>" class="post-image">
+                                <?php echo $post->image_url; ?>
+                                <pre>
+                                <?php print_r($post); ?>
+                                </pre>
+                                <?php echo $post->image_url; ?>
                             <?php else: ?>
                                 <span style="color: #999;">No image</span>
                             <?php endif; ?>

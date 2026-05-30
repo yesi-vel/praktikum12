@@ -15,12 +15,12 @@ class Posts extends CI_Controller {
      * Display all posts
      */
     public function index()
-    {
-        $data['posts'] = $this->Post_model->get_all();
-        $data['title'] = 'All Posts';
-        
-        $this->load->view('posts/index', $data);
-    }
+{
+    $data['posts'] = $this->Post_model->get_all();
+    $data['title'] = 'All Posts';
+
+    $this->load->view('posts/index', $data);
+}
 
     /**
      * Show create form
@@ -29,6 +29,7 @@ class Posts extends CI_Controller {
     {
         $data['title'] = 'Create New Post';
         $this->load->view('posts/create', $data);
+        
     }
 
     /**
@@ -70,13 +71,13 @@ class Posts extends CI_Controller {
 
         $post_id = $this->Post_model->insert($data);
 
-        if ($post_id) {
-            $this->session->set_flashdata('success', 'Post created successfully!');
-            redirect('posts');
-        } else {
-            $this->session->set_flashdata('error', 'Failed to create post');
-            redirect('posts/create');
-        }
+if ($post_id) {
+    $this->session->set_flashdata('success', 'Post created successfully!');
+    redirect('posts');
+} else {
+    $this->session->set_flashdata('error', 'Failed to create post');
+    redirect('posts/create');
+}
     }
 
     /**
@@ -155,7 +156,7 @@ class Posts extends CI_Controller {
             // Delete old image
             $old_post = $this->Post_model->get_by_id($id);
             if ($old_post->image) {
-                $old_image_path = './uploads/' . $old_post->image;
+                $old_image_path = FCPATH . 'uploads/' . $old_post->image;
                 if (file_exists($old_image_path)) {
                     unlink($old_image_path);
                 }
@@ -219,39 +220,36 @@ class Posts extends CI_Controller {
     /**
      * Private method to handle image upload
      */
-    private function _upload_image()
-    {
-        $upload_path = './uploads/posts/';
-        
-        // Create directory if not exists
-        if (!is_dir($upload_path)) {
-            mkdir($upload_path, 0777, true);
-        }
+  private function _upload_image()
+{
+    
+    $upload_path = FCPATH . 'uploads/posts/';
 
-        // Sanitize filename
-        $original_name = $_FILES['image']['name'];
-        $sanitized_name = preg_replace('/[^A-Za-z0-9._-]/', '_', $original_name);
-        $file_name = time() . '_' . $sanitized_name;
-
-        $config['upload_path']      = $upload_path;
-        $config['allowed_types']    = 'jpg|jpeg|png';
-        $config['max_size']         = 2048; // 2MB
-        $config['file_name']        = $file_name;
-        $config['overwrite']        = FALSE;
-
-        $this->upload->initialize($config);
-
-        if ($this->upload->do_upload('image')) {
-            $upload_data = $this->upload->data();
-            return array(
-                'status' => TRUE,
-                'file_name' => $upload_data['file_name']
-            );
-        } else {
-            return array(
-                'status' => FALSE,
-                'error' => $this->upload->display_errors('', '')
-            );
-        }
+    if (!is_dir($upload_path)) {
+        mkdir($upload_path, 0777, true);
     }
+
+    $config['upload_path'] = $upload_path;
+    $config['allowed_types'] = '*';
+    $config['max_size'] = 5120;
+    $config['file_name'] = 'post_' . time() . '_' . uniqid();
+    $config['overwrite'] = FALSE;
+
+    $this->upload->initialize($config);
+
+
+    if (!$this->upload->do_upload('image')) {
+        return [
+            'status' => FALSE,
+            'error' => $this->upload->display_errors()
+        ];
+    }
+
+    $upload_data = $this->upload->data();
+
+    return [
+        'status' => TRUE,
+        'file_name' => $upload_data['file_name']
+    ];
+}
 }

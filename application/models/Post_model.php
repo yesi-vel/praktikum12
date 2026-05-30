@@ -14,22 +14,10 @@ class Post_model extends CI_Model {
     /**
      * Get all posts
      */
-    public function get_all()
-    {
-        $query = $this->db->get($this->table);
-        $posts = $query->result();
-        
-        // Add image_url to each post
-        foreach ($posts as $post) {
-            if (!empty($post->image)) {
-                $post->image_url = 'http://localhost/ci3_project/uploads/posts/' . $post->image;
-            } else {
-                $post->image_url = null;
-            }
-        }
-        
-        return $posts;
-    }
+   public function get_all()
+{
+    die('MODEL TERPANGGIL');
+}
 
     /**
      * Get post by ID
@@ -40,10 +28,10 @@ class Post_model extends CI_Model {
         $post = $query->row();
         
         if ($post && !empty($post->image)) {
-            $post->image_url = 'http://localhost/ci3_project/uploads/posts/' . $post->image;
-        } else if ($post) {
-            $post->image_url = null;
-        }
+    $post->image_url = base_url('uploads/' . $post->image);
+} else if ($post) {
+    $post->image_url = null;
+}
         
         return $post;
     }
@@ -52,10 +40,10 @@ class Post_model extends CI_Model {
      * Insert new post
      */
     public function insert($data)
-    {
-        $this->db->insert($this->table, $data);
-        return $this->db->insert_id();
-    }
+{
+    $this->db->insert('posts', $data);
+    return $this->db->insert_id();
+}
 
     /**
      * Update post

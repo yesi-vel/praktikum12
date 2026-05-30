@@ -1,4 +1,6 @@
 <?php
+$route['posts/store'] = 'posts/store';
+$route['posts/create'] = 'posts/create';
 defined('BASEPATH') OR exit('No direct script access allowed');
 
 /*
